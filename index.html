@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Linsece Online Brokerage</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:#F8F9FC;
+      color:#0A2A66;
+      overflow-x:hidden;
+    }
+
+    :root{
+      --navy:#0A2A66;
+      --green:#2FA84F;
+      --light:#F8F9FC;
+      --card:#ffffff;
+      --shadow:0 10px 35px rgba(0,0,0,0.08);
+    }
+
+    section{
+      padding:90px 8%;
+    }
+
+    h1,h2,h3,h4{
+      font-family:'Poppins',sans-serif;
+    }
+
+    p{
+      line-height:1.8;
+      color:#4f5d75;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:55px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      margin-bottom:15px;
+      color:var(--navy);
+    }
+
+    .section-title p{
+      max-width:850px;
+      margin:auto;
+      font-size:18px;
+    }
+
+    /* NAVBAR */
+
+    nav{
+      width:100%;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:25px 8%;
+      background:white;
+      position:fixed;
+      top:0;
+      z-index:1000;
+      box-shadow:0 4px 20px rgba(0,0,0,0.04);
+    }
+
+    .logo{
+      font-size:32px;
+      font-weight:800;
+      color:var(--navy);
+      font-family:'Poppins';
+    }
+
+    .logo span{
+      color:var(--green);
+    }
+
+    nav ul{
+      display:flex;
+      list-style:none;
+      gap:35px;
+    }
+
+    nav ul li a{
+      text-decoration:none;
+      color:var(--navy);
+      font-weight:600;
+    }
+
+    .nav-btn{
+      background:var(--green);
+      color:white;
+      padding:12px 24px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:600;
+    }
+
+    /* HERO */
+
+    .hero{
+      padding-top:170px;
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      align-items:center;
+      gap:70px;
+      min-height:100vh;
+      background:
+      radial-gradient(circle at top right, rgba(47,168,79,.15), transparent 30%),
+      radial-gradient(circle at bottom left, rgba(10,42,102,.12), transparent 35%);
+    }
+
+    .hero h1{
+      font-size:70px;
+      line-height:1.1;
+      margin-bottom:25px;
+      color:var(--navy);
+    }
+
+    .hero h1 span{
+      color:var(--green);
+    }
+
+    .hero p{
+      font-size:20px;
+      margin-bottom:35px;
+      max-width:700px;
+    }
+
+    .hero-buttons{
+      display:flex;
+      gap:20px;
+      margin-bottom:45px;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--green),#43d66c);
+      color:white;
+      padding:16px 34px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+      box-shadow:var(--shadow);
+    }
+
+    .btn-secondary{
+      border:2px solid var(--navy);
+      color:var(--navy);
+      padding:16px 34px;
+      border-radius:14px;
+      text-decoration:none;
+      font-weight:700;
+    }
+
+    .hero-stats{
+      display:flex;
+      gap:30px;
+      flex-wrap:wrap;
+    }
+
+    .stat{
+      background:white;
+      padding:20px 28px;
+      border-radius:18px;
+      box-shadow:var(--shadow);
+    }
+
+    .stat h3{
+      color:var(--green);
+      font-size:30px;
+    }
+
+    .dashboard{
+      position:relative;
+    }
+
+    .dashboard img{
+      width:100%;
+      border-radius:28px;
+      box-shadow:0 25px 50px rgba(0,0,0,0.15);
+    }
+
+    /* CARDS */
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:25px;
+    }
+
+    .card{
+      background:var(--card);
+      padding:35px;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      transition:.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+    }
+
+    .card h3{
+      margin:20px 0;
+      font-size:24px;
+    }
+
+    .icon{
+      width:70px;
+      height:70px;
+      border-radius:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-size:30px;
+      background:rgba(47,168,79,.12);
+    }
+
+    /* STRATEGIC */
+
+    .strategy-image{
+      margin-top:60px;
+      width:100%;
+      border-radius:28px;
+      box-shadow:var(--shadow);
+    }
+
+    /* FEATURES */
+
+    .features{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:30px;
+    }
+
+    .feature{
+      background:white;
+      padding:35px;
+      border-radius:24px;
+      display:flex;
+      gap:20px;
+      box-shadow:var(--shadow);
+    }
+
+    .feature-icon{
+      min-width:70px;
+      height:70px;
+      border-radius:18px;
+      background:linear-gradient(135deg,var(--navy),var(--green));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      font-size:30px;
+    }
+
+    /* BUSINESS MODEL */
+
+    .bmc{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:25px;
+    }
+
+    .bmc-card{
+      background:white;
+      padding:30px;
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      min-height:240px;
+    }
+
+    .bmc-card h3{
+      margin-bottom:18px;
+      color:var(--green);
+    }
+
+    /* FINANCIAL */
+
+    .chart{
+      background:white;
+      padding:40px;
+      border-radius:30px;
+      box-shadow:var(--shadow);
+      text-align:center;
+    }
+
+    .chart img{
+      width:100%;
+      border-radius:20px;
+    }
+
+    /* UI PROTOTYPE */
+
+    .phones{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .phone{
+      background:white;
+      padding:20px;
+      border-radius:35px;
+      box-shadow:var(--shadow);
+    }
+
+    .phone img{
+      width:100%;
+      border-radius:25px;
+    }
+
+  /* ================= PREMIUM VERTICAL TIMELINE ================= */
+
+.timeline {
+  position: relative;
+  max-width: 1100px;
+  margin: 60px auto 0 auto;
+  padding: 10px 0;
+}
+
+/* الخط العمودي في المنتصف */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 4px;
+  height: 100%;
+  background: linear-gradient(to bottom, var(--green), var(--navy));
+  border-radius: 4px;
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  padding: 20px 40px;
+  box-sizing: border-box;
+}
+
+/* توزيع العناصر يميناً ويساراً بالتناوب */
+.timeline-item.left {
+  left: 0;
+}
+
+.timeline-item.right {
+  left: 50%;
+}
+
+/* بطاقات محتوى الجدول الزمني */
+.timeline-content {
+  background: white;
+  padding: 35px;
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.timeline-content:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(10, 42, 102, 0.1);
+}
+
+.timeline-content h3 {
+  color: var(--navy);
+  font-size: 22px;
+  margin-bottom: 12px;
+  font-weight: 700;
+}
+
+/* النقاط الذكية المثبتة على الخط في المنتصف */
+.timeline-dot {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 4px solid var(--green);
+  border-radius: 50%;
+  top: 55px;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background: var(--navy);
+}
+
+.timeline-item.left .timeline-dot {
+  right: -9px; /* يوضع على الخط من اليمين */
+}
+
+.timeline-item.right .timeline-dot {
+  left: -9px; /* يوضع على الخط من اليسار */
+}
+
+/* التوافق التام مع الشاشات الصغيرة والهواتف */
+@media(max-width: 900px) {
+  .timeline::before {
+    left: 20px; /* نقل الخط لليسار في الموبايل */
+    transform: none;
+  }
+
+  .timeline-item {
+    width: 100%;
+    padding-left: 55px;
+    padding-right: 20px;
+  }
+
+  .timeline-item.left, 
+  .timeline-item.right {
+    left: 0; /* تحويل كل البطاقات لتصبح تحت بعضها */
+  }
+
+  .timeline-item.left .timeline-dot, 
+  .timeline-item.right .timeline-dot {
+    left: 11px; /* تثبيت النقطة على الخط الجانبي في الموبايل */
+  }
+}
+/* ================= PREMIUM TESTIMONIALS ================= */
+
+.testimonials {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30px;
+  max-width: 1100px;
+  margin: 40px auto 0 auto;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.testimonial {
+  background: white;
+  padding: 45px;
+  border-radius: 30px;
+  box-shadow: var(--shadow);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Elegant lift effect on hover */
+.testimonial:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 40px rgba(10, 42, 102, 0.08);
+}
+
+/* Decorative background quotation mark */
+.testimonial::before {
+  content: '“';
+  position: absolute;
+  font-size: 150px;
+  color: rgba(47, 168, 79, 0.09); /* Soft blend of your brand green */
+  top: -30px;
+  left: 20px;
+  font-family: serif;
+  line-height: 1;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Quote Text Styling */
+.testimonial p {
+  color: #55657e; /* Modern slate-blue body text */
+  font-size: 16px;
+  line-height: 1.7;
+  margin-bottom: 24px;
+  position: relative;
+  z-index: 2;
+  font-style: italic;
+}
+
+/* Investor Name/Title Styling */
+.testimonial h4 {
+  color: var(--navy); /* Uses your main corporate navy color */
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+/* Investor Name/Title Styling */
+.testimonial h4 {
+  color: var(--green); /* Changed from navy to your brand green */
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  margin: 0;
+  position: relative;
+  z-index: 2;
+}
+/* Responsive adjustment for tablets and smartphones */
+@media (max-width: 850px) {
+  .testimonials {
+    grid-template-columns: 1fr; /* Stacks cards in a single column */
+    gap: 20px;
+    padding: 0 15px;
+  }
+  
+  .testimonial {
+    padding: 35px;
+  }
+}
+/* =======================================================
+   PREMIUM COST STRUCTURE SECTION — LINSECE FINTECH UI
+======================================================= */
+
+#cost-structure {
+  position: relative;
+  padding: 140px 5%;
+  background-color: #ffffff;
+  /* Cleaner, smoother ambient light system */
+  background-image: 
+    radial-gradient(circle at 80% 10%, rgba(47, 168, 79, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 15% 80%, rgba(10, 42, 102, 0.05) 0%, transparent 45%),
+    linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  overflow: hidden;
+}
+
+/* SECTION HEADER */
+#cost-structure .section-title {
+  text-align: center;
+  margin-bottom: 70px;
+  position: relative;
+  z-index: 2;
+}
+
+#cost-structure .roadmap-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 18px;
+  border-radius: 100px;
+  background: rgba(47, 168, 79, 0.08);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  border: 1px solid rgba(47, 168, 79, 0.15);
+}
+
+#cost-structure .section-title h2 {
+  font-size: 48px;
+  line-height: 1.15;
+  color: var(--navy);
+  margin-bottom: 20px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+#cost-structure .section-title p {
+  max-width: 720px;
+  margin: auto;
+  font-size: 18px;
+  line-height: 1.75;
+  color: #52607a;
+}
+
+/* GRID SETUP */
+.cost-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* PREMIUM ELEVATED CARD */
+.cost-card {
+  position: relative;
+  padding: 40px;
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid rgba(10, 42, 102, 0.06);
+  box-shadow: 
+    0 4px 6px -1px rgba(0, 0, 0, 0.02), 
+    0 10px 15px -3px rgba(10, 42, 102, 0.03);
+  display: flex;
+  flex-direction: column;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Subtle Left Accent Line instead of top block bar */
+.cost-card::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 4px;
+  height: 32px;
+  background: var(--green);
+  border-radius: 0 4px 4px 0;
+  opacity: 0.7;
+  transition: height 0.4s ease, opacity 0.4s ease;
+}
+
+/* HOVER EFFECT */
+.cost-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(47, 168, 79, 0.3);
+  box-shadow: 
+    0 20px 40px -15px rgba(10, 42, 102, 0.08),
+    0 0 0 1px rgba(47, 168, 79, 0.05);
+}
+
+.cost-card:hover::before {
+  height: 50px;
+  opacity: 1;
+}
+
+/* PREMIUM ICON BOX */
+.cost-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 28px;
+  background: linear-gradient(135deg, var(--navy) 0%, #1a3d7c 100%);
+  color: #ffffff;
+  box-shadow: 0 8px 20px rgba(10, 42, 102, 0.12);
+  transition: transform 0.4s ease;
+}
+
+.cost-card:hover .cost-icon {
+  transform: scale(1.05);
+}
+
+/* CARD TYPOGRAPHY */
+.cost-card h3 {
+  font-size: 24px;
+  line-height: 1.3;
+  color: var(--navy);
+  margin-bottom: 14px;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+.cost-card p {
+  font-size: 15.5px;
+  line-height: 1.65;
+  color: #52607a;
+  margin: 0;
+}
+
+.cost-card strong {
+  color: var(--green);
+  font-weight: 700;
+}
+
+/* FLOATING LIGHT EFFECT (Sleeker & performance optimized) */
+.cost-card .light {
+  position: absolute;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 168, 79, 0.04), transparent 70%);
+  top: -40px;
+  right: -40px;
+  pointer-events: none;
+}
+
+/* PROGRESSIVE SMART RESPONSIVENESS */
+@media (max-width: 1100px) {
+  #cost-structure {
+    padding: 100px 4%;
+  }
+  
+  #cost-structure .section-title h2 {
+    font-size: 40px;
+  }
+  
+  /* Smooth scale to 2 columns on small desktops/tablets */
+  .cost-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+}
+
+@media (max-width: 768px) {
+  #cost-structure {
+    padding: 80px 20px;
+  }
+
+  #cost-structure .section-title {
+    margin-bottom: 45px;
+  }
+
+  #cost-structure .section-title h2 {
+    font-size: 32px;
+    letter-spacing: -0.8px;
+  }
+
+  #cost-structure .section-title p {
+    font-size: 16px;
+  }
+
+  /* Drop to single column gracefully on mobile */
+  .cost-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cost-card {
+    padding: 32px 24px;
+  }
+}
+    /* ================= TEAM ================= */
+
+    #team{
+      background:linear-gradient(135deg,#081f4d,#0A2A66);
+    }
+
+    .team-subtitle{
+      text-align:center;
+      color:#8fb0ff;
+      margin-bottom:14px;
+      letter-spacing:2px;
+      text-transform:uppercase;
+      font-size:14px;
+      font-weight:600;
+    }
+
+    .team-title{
+      text-align:center;
+      color:white;
+      font-size:48px;
+      margin-bottom:60px;
+    }
+
+    .team-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:30px;
+    }
+
+    .team-card{
+      background:rgba(255,255,255,0.06);
+      border:1px solid rgba(255,255,255,0.08);
+      padding:40px 30px;
+      border-radius:28px;
+      text-align:center;
+      transition:.4s;
+      backdrop-filter:blur(10px);
+    }
+
+    .team-card:hover{
+      transform:translateY(-10px);
+      border-color:rgba(47,168,79,.5);
+    }
+
+    .team-image{
+      width:120px;
+      height:120px;
+      margin:auto;
+      border-radius:50%;
+      overflow:hidden;
+      margin-bottom:22px;
+      border:4px solid rgba(255,255,255,0.15);
+    }
+
+    .team-image img{
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .team-name{
+      color:white;
+      font-size:22px;
+      font-weight:700;
+      margin-bottom:8px;
+    }
+
+    .team-role{
+      color:#9fc5ff;
+      font-size:15px;
+    }
+    .card{
+      background:var(--card);
+      padding:35px;
+      border-radius:26px;
+      box-shadow:var(--shadow);
+      transition:transform .45s ease, box-shadow .45s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-12px) scale(1.02);
+      box-shadow:0 20px 45px rgba(0,0,0,0.12);
+    }
+    .btn-primary,
+    .btn-secondary,
+    .nav-btn{
+      transition:all .35s ease;
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px);
+      box-shadow:0 18px 35px rgba(47,168,79,.35);
+    }
+
+    .btn-secondary:hover{
+      background:var(--navy);
+      color:white;
+      transform:translateY(-4px);
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 12px 25px rgba(47,168,79,.3);
+    }
+    .dashboard{
+      animation:float 5s ease-in-out infinite;
+    }
+
+    @keyframes float{
+      0%{
+        transform:translateY(0px);
+      }
+      50%{
+        transform:translateY(-18px);
+      }
+      100%{
+        transform:translateY(0px);
+      }
+    }
+    .stat:hover{
+      transform:translateY(-8px);
+      box-shadow:
+      0 15px 30px rgba(47,168,79,.15),
+      0 0 25px rgba(47,168,79,.12);
+      transition:.4s;
+    }
+
+    /* PREMIUM CAPTION CUSTOM DESGIN BY USER */
+    .image-caption-text{
+      margin-top:18px;
+      font-size:16px;
+      line-height:1.8;
+      color:#5b6780;
+      max-width:92%;
+      position:relative;
+      padding-left:18px;
+      border-left:3px solid var(--green);
+      text-align: left;
+      transition:.35s ease;
+    }
+
+    .image-caption-text:hover{
+      color:var(--navy);
+      transform:translateX(6px);
+    }
+
+    .image-caption-text span{
+      color:var(--navy);
+      font-weight:700;
+      font-family:'Poppins',sans-serif;
+      margin-right:6px;
+      letter-spacing:.3px;
+    }
+
+    /* CONTAINER FOR STRATEGIC & REVENUE CAPTIONS TO MATCH HERO LOOK */
+    .caption-container {
+      position: relative;
+      width: 100%;
+    }
+
+    /* ================= FOOTER ================= */
+
+    footer{
+      background:var(--navy);
+      color:white;
+      padding:70px 8%;
+    }
+
+    .footer-grid{
+      display:grid;
+      grid-template-columns:2fr 1fr 1fr;
+      gap:40px;
+    }
+
+    footer h3{
+      margin-bottom:20px;
+    }
+
+    footer p,
+    footer a{
+      color:#d7dff1;
+      text-decoration:none;
+      line-height:2;
+    }
+
+    footer a:hover{
+      color:white;
+    }
+
+    .copyright{
+      margin-top:40px;
+      border-top:1px solid rgba(255,255,255,0.1);
+      padding-top:30px;
+      text-align:center;
+    }
+
+    /* ================= ORDER SECTION ================= */
+    #order-book {
+      background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+      padding: 120px 8%;
+    }
+
+    .section-title {
+      margin-bottom: 40px;
+      max-width: 600px;
+    }
+
+    .section-title h2 {
+      font-size: 32px;
+      color: var(--navy);
+      margin-bottom: 10px;
+    }
+
+    .section-title p {
+      color: #6b7690;
+      line-height: 1.6;
+    }
+
+    /* CONTAINER */
+    .order-container {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    /* LEFT PANEL */
+    .order-info {
+      background: white;
+      padding: 45px;
+      border-radius: 32px;
+      box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .order-info::before {
+      content: '';
+      position: absolute;
+      top: -100px;
+      right: -100px;
+      width: 250px;
+      height: 250px;
+      background: radial-gradient(circle, rgba(47, 168, 79, .12), transparent 70%);
+    }
+
+    /* BADGE */
+    .stock-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(47, 168, 79, .1);
+      color: var(--green);
+      padding: 12px 18px;
+      border-radius: 100px;
+      font-weight: 700;
+      margin-bottom: 25px;
+    }
+
+    .stock-badge span {
+      color: var(--navy);
+    }
+
+    /* TITLE */
+    .order-info h3 {
+      font-size: 42px;
+      margin-bottom: 30px;
+      color: var(--navy);
+    }
+
+    /* PRICE BOX */
+    .price-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      background: linear-gradient(135deg, #0A2A66, #123d8b);
+      padding: 35px;
+      border-radius: 28px;
+      color: white;
+      margin-bottom: 35px;
+    }
+
+    .price-item small,
+    .price-range small {
+      opacity: .7;
+      font-size: 13px;
+    }
+
+    .price-item h2 {
+      font-size: 48px;
+      margin-top: 10px;
+    }
+
+    .price-range {
+      display: flex;
+      gap: 35px;
+    }
+
+    .price-range p {
+      color: white;
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 8px;
+    }
+
+    /* DETAILS */
+    .order-details {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+      margin-bottom: 35px;
+    }
+
+    .detail {
+      background: #f8fbff;
+      padding: 20px;
+      border-radius: 18px;
+      border: 1px solid rgba(10, 42, 102, .06);
+    }
+
+    .detail span {
+      display: block;
+      font-size: 13px;
+      color: #6b7690;
+      margin-bottom: 10px;
+    }
+
+    .detail strong {
+      color: var(--navy);
+      font-size: 16px;
+    }
+
+    .sell-text {
+      color: #e63946;
+    }
+
+    /* INPUTS */
+    .order-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .input-group label {
+      margin-bottom: 10px;
+      font-weight: 600;
+      color: var(--navy);
+    }
+
+    .input-group input {
+      height: 58px;
+      border: none;
+      background: #f4f7fd;
+      border-radius: 16px;
+      padding: 0 18px;
+      font-size: 16px;
+      outline: none;
+      transition: .3s;
+    }
+
+    .input-group input:focus {
+      border: 2px solid var(--green);
+      background: white;
+    }
+
+    /* BUTTON */
+    .sell-btn {
+      width: 100%;
+      height: 68px;
+      border: none;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #e63946, #ff5b66);
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: .35s ease;
+      box-shadow: 0 18px 35px rgba(230, 57, 70, .25);
+    }
+
+    .sell-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 45px rgba(230, 57, 70, .35);
+    }
+
+    /* RIGHT SIDE */
+    .chart-card {
+      background: white;
+      padding: 35px;
+      border-radius: 30px;
+      box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+    }
+
+    .chart-card h3 {
+      margin-bottom: 25px;
+      font-size: 30px;
+      color: var(--navy);
+    }
+
+    /* RESPONSIVE */
+    @media(max-width: 1100px) {
+      .order-container {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media(max-width: 768px) {
+      #order-book {
+        padding: 60px 4%;
+      }
+
+      .order-details,
+      .order-inputs {
+        grid-template-columns: 1fr;
+      }
+
+      .price-box {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+      }
+
+      .price-range {
+        width: 100%;
+        justify-content: space-between;
+      }
+
+      .order-info {
+        padding: 30px 22px;
+      }
+
+      .order-info h3 {
+        font-size: 32px;
+      }
+
+      .price-item h2 {
+        font-size: 38px;
+      }
+    }
+    /* ANIMATIONS */
+
+    .fade-up{
+      opacity:0;
+      transform:translateY(60px);
+      transition:all 1s ease;
+    }
+
+    .fade-up.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+    
+
+    /* ================= RESPONSIVE ================= */
+
+    @media(max-width:1100px){
+      .hero,
+      .grid-4,
+      .features,
+      .phones,
+      .bmc,
+      .roadmap,
+      .testimonials,
+      .team-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero h1{
+        font-size:52px;
+      }
+
+      nav ul{
+        display:none;
+      }
+
+      .footer-grid{
+        grid-template-columns:1fr;
+      }
+    }
+    /* ================= ORDER SECTION ================= */
+#order-book {
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
+  padding: 120px 8%;
+  direction: rtl; /* لضبط اتجاه السكشن العربي */
+  text-align: right;
+}
+
+/* التعديل هنا: لضمان توسيط العنوان والبراجراف تماماً في منتصف الشاشة */
+.section-title {
+  margin-bottom: 40px;
+  max-width: 700px;      /* زيادة العرض قليلاً ليتناسب مع الجملة الإنجليزية */
+  margin-left: auto;     /* توليد مسافة تلقائية من اليسار */
+  margin-right: auto;    /* توليد مسافة تلقائية من اليمين لتوسيط الصندوق */
+  text-align: center;    /* توسيط النصوص الإنجليزية أو العربية بالداخل */
+}
+
+.section-title h2 {
+  font-size: 38px;       /* تكبير خط العنوان قليلاً مثل الصورة */
+  color: var(--navy);
+  margin-bottom: 15px;
+  font-weight: 700;
+}
+
+.section-title p {
+  color: #6b7690;
+  line-height: 1.7;
+  font-size: 16px;       /* تحسين حجم خط البراجراف */
+}
+
+/* CONTAINER */
+.order-container {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr; 
+  gap: 40px;
+  align-items: start;
+}
+
+/* LEFT PANEL */
+.order-info {
+  background: white;
+  padding: 45px;
+  border-radius: 32px;
+  box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+  position: relative;
+  overflow: hidden; 
+}
+
+.order-info::before {
+  content: '';
+  position: absolute;
+  top: -100px;
+  left: -100px; /* تم نقلها لليسار حتى لا تسبب سكرول جانبي لليمين */
+  width: 250px;
+  height: 250px;
+  background: radial-gradient(circle, rgba(47, 168, 79, .12), transparent 70%);
+}
+
+/* BADGE */
+.stock-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(47, 168, 79, .1);
+  color: var(--green);
+  padding: 12px 18px;
+  border-radius: 100px;
+  font-weight: 700;
+  margin-bottom: 25px;
+}
+
+.stock-badge span {
+  color: var(--navy);
+}
+
+/* TITLE */
+.order-info h3 {
+  font-size: 42px;
+  margin-bottom: 30px;
+  color: var(--navy);
+}
+
+/* PRICE BOX */
+.price-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  background: linear-gradient(135deg, #0A2A66, #123d8b);
+  padding: 35px;
+  border-radius: 28px;
+  color: white;
+  margin-bottom: 35px;
+}
+
+.price-item small,
+.price-range small {
+  opacity: .7;
+  font-size: 13px;
+}
+
+.price-item h2 {
+  font-size: 48px;
+  margin-top: 10px;
+}
+
+.price-range {
+  display: flex;
+  gap: 35px;
+}
+
+.price-range p {
+  color: white;
+  font-size: 24px;
+  font-weight: 700;
+  margin-top: 8px;
+}
+
+/* DETAILS */
+.order-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  margin-bottom: 35px;
+}
+
+.detail {
+  background: #f8fbff;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(10, 42, 102, .06);
+}
+
+.detail span {
+  display: block;
+  font-size: 13px;
+  color: #6b7690;
+  margin-bottom: 10px;
+}
+
+.detail strong {
+  color: var(--navy);
+  font-size: 16px;
+}
+
+.sell-text {
+  color: #e63946;
+}
+
+/* INPUTS */
+.order-inputs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.input-group label {
+  margin-bottom: 10px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.input-group input {
+  height: 58px;
+  border: none;
+  background: #f4f7fd;
+  border-radius: 16px;
+  padding: 0 18px;
+  font-size: 16px;
+  outline: none;
+  transition: .3s;
+}
+
+.input-group input:focus {
+  border: 2px solid var(--green);
+  background: white;
+}
+
+/* BUTTON */
+.sell-btn {
+  width: 100%;
+  height: 68px;
+  border: none;
+  border-radius: 20px;
+  background: linear-gradient(135deg, #e63946, #ff5b66);
+  color: white;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .35s ease;
+  box-shadow: 0 18px 35px rgba(230, 57, 70, .25);
+}
+
+.sell-btn:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 25px 45px rgba(230, 57, 70, .35);
+}
+
+/* RIGHT SIDE (الشارت) */
+.chart-card {
+  background: white;
+  padding: 35px;
+  border-radius: 30px;
+  box-shadow: 0 20px 60px rgba(10, 42, 102, .08);
+}
+
+.chart-card h3 {
+  margin-bottom: 25px;
+  font-size: 30px;
+  color: var(--navy);
+}
+
+/* RESPONSIVE */
+@media(max-width: 1100px) {
+  .order-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media(max-width: 768px) {
+  #order-book {
+    padding: 60px 4%;
+  }
+
+  .order-details,
+  .order-inputs {
+    grid-template-columns: 1fr;
+  }
+
+  .price-box {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .price-range {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .order-info {
+    padding: 30px 22px;
+  }
+
+  .order-info h3 {
+    font-size: 32px;
+  }
+
+  .price-item h2 {
+    font-size: 38px;
+  }
+}
+.action-box{
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.label{
+  font-size:13px;
+  color:#6b7690;
+  font-weight:600;
+}
+
+/* WRAPPER */
+.select-wrapper{
+  position:relative;
+}
+
+/* SELECT */
+.action-select{
+  width:100%;
+  padding:14px 16px;
+  border-radius:14px;
+  border:1px solid rgba(10,42,102,.08);
+  background:linear-gradient(135deg,#f8fbff,#eef4ff);
+  font-size:15px;
+  font-weight:700;
+  color:var(--navy);
+  cursor:pointer;
+  outline:none;
+  appearance:none;
+  transition:.3s ease;
+  box-shadow:0 8px 20px rgba(10,42,102,.06);
+}
+
+/* ARROW ICON */
+.select-wrapper::after{
+  content:"⌄";
+  position:absolute;
+  right:14px;
+  top:50%;
+  transform:translateY(-50%);
+  font-size:16px;
+  color:var(--green);
+  pointer-events:none;
+}
+
+/* HOVER */
+.action-select:hover{
+  transform:translateY(-2px);
+  box-shadow:0 12px 28px rgba(47,168,79,.18);
+  border-color:rgba(47,168,79,.3);
+}
+
+/* FOCUS */
+.action-select:focus{
+  border:2px solid var(--green);
+  background:white;
+  box-shadow:0 0 0 4px rgba(47,168,79,.1);
+}
+
+/* BUY / SELL COLOR FEEDBACK */
+.action-select option[value="buy"]{
+  color:#1aa34a;
+}
+
+.action-select option[value="sell"]{
+  color:#e63946;
+}
+/* ANIMATIONS */
+.fade-up {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: all 1s ease;
+}
+
+.fade-up.active {
+  opacity: 1;
+  transform: translateY(0);
+}
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">Lin<span>sece</span></div>
+    <ul>
+      <li><a href="#home">Home</a></li>
+      <li><a href="#solutions">Solutions</a></li>
+      <li><a href="#funds">Funds</a></li>
+      <li><a href="#revenue">Revenue</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-btn">Get Started</a>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div>
+      <h1>
+        Linsece Online Brokerage
+        <span>Democratizing Mutual Fund Investments</span>
+      </h1>
+      <p>
+        Linsece is a next-generation fintech platform designed to simplify access to professionally managed mutual funds. 
+        Our ecosystem bridges the gap between traditional savings and modern investment opportunities through a seamless, 
+        beginner-friendly digital experience.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#" class="btn-primary">Get Started</a>
+        <a href="#funds" class="btn-secondary">Explore Funds</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <h3>17%+</h3>
+          <p>Target Yield</p>
+        </div>
+        <div class="stat">
+          <h3>24/7</h3>
+          <p>Digital Access</p>
+        </div>
+        <div class="stat">
+          <h3>0.5–1%</h3>
+          <p>Commission Fee</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO IMAGE WITH CAPTION -->
+    <div class="dashboard">
+      <img src="WhatsApp Image 2026-05-27 at 4.26.38 PM.jpeg" alt="Problem Statement Diagram">
+      <p class="image-caption-text">
+        <span>Diagram Analysis:</span>
+        This diagram illustrates the gap between traditional banking returns
+        and market complexity.
+      </p>
+    </div>
+  </section>
+
+  <!-- PROBLEM SECTION -->
+  <section>
+    <div class="section-title">
+      <h2>Problem Statement</h2>
+      <p>
+        Traditional savings accounts frequently fail to outperform inflation, leaving many individuals searching for 
+        alternative investment opportunities. However, entering the financial markets independently can be highly complex 
+        for first-time investors due to technical barriers, lack of financial literacy, and exposure to unmanaged risks.
+      </p>
+    </div>
+
+    <div class="grid-4">
+      <div class="card">
+        <div class="icon">📉</div>
+        <h3>Low Bank Returns</h3>
+        <p>Traditional savings products offer limited growth opportunities and often struggle to preserve purchasing power against rising inflation.</p>
+      </div>
+      <div class="card">
+        <div class="icon">🤔</div>
+        <h3>Confused Investors</h3>
+        <p>Many individuals want to invest but lack the market expertise required to evaluate opportunities and manage risk effectively.</p>
+      </div>
+      <div class="card">
+        <div class="icon">📊</div>
+        <h3>Complex Markets</h3>
+        <p>The stock market environment can feel overwhelming due to technical indicators, trading systems, and portfolio management challenges.</p>
+      </div>
+      <div class="card">
+        <div class="icon">✅</div>
+        <h3>Linsece Solution</h3>
+        <p>Linsece creates a simplified gateway to professionally managed mutual funds, allowing users to invest confidently and securely.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- STRATEGIC SOLUTION -->
+  <section id="solutions">
+    <div class="section-title">
+      <h2>Strategic Solution</h2>
+      <p>
+        Linsece operates as a modern hybrid between a digital broker-dealer platform and a managed mutual fund ecosystem. 
+        The platform aggregates retail investor capital into diversified funds managed by professionals, helping investors 
+        achieve higher return potential while minimizing operational complexity.
+      </p>
+    </div>
+
+    <!-- STRATEGIC IMAGE WITH CAPTION -->
+    <div class="caption-container">
+      <img class="strategy-image" src="ChatGPT Image May 27, 2026, 05_31_29 PM.png" alt="Strategic Solution Framework">
+      <p class="image-caption-text">
+        <span>Strategy Map:</span>
+        An operational view of capital aggregation, detailing how retail investments are bundled securely into high-performance, institutional-grade diversified structures.
+      </p>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section>
+    <div class="section-title">
+      <h2>Why Linsece?</h2>
+      <p>Linsece combines institutional-grade financial infrastructure with a beginner-friendly user experience, creating a platform designed for modern retail investors seeking growth, security, and accessibility.</p>
+    </div>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">💹</div>
+        <div>
+          <h3>Higher Return Potential</h3>
+          <p>Linsece focuses on professionally managed investment strategies targeting superior long-term performance compared to conventional savings products.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🛡</div>
+        <div>
+          <h3>Risk Management</h3>
+          <p>Diversified portfolios and expert fund allocation strategies are designed to balance growth opportunities with responsible risk exposure.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <div>
+          <h3>Seamless Digital Experience</h3>
+          <p>Investors can monitor portfolios, execute transactions, and analyze fund performance through a clean and modern fintech interface.</p>
+        </div>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">👨‍💼</div>
+        <div>
+          <h3>Beginner Friendly</h3>
+          <p>The platform is intentionally designed to simplify investing for individuals with little or no prior market knowledge.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS MODEL CANVAS -->
+  <section>
+    <div class="section-title">
+      <h2>Business Model Canvas</h2>
+      <p>The Linsece business model integrates financial technology, mutual fund brokerage, and user-focused digital infrastructure to create a scalable and sustainable fintech ecosystem.</p>
+    </div>
+
+    <div class="bmc">
+      <div class="bmc-card">
+        <h3>Key Partners</h3>
+        <p>Back-office financial structures, IT engineering teams, mutual fund providers, banking networks, and compliance partners.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Key Activities</h3>
+        <p>Online brokerage operations, fund management integration, digital onboarding, portfolio analytics, and platform maintenance.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Value Proposition</h3>
+        <p>Simplified investing, professional fund management, high-yield opportunities, and accessible digital investment services.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Customer Segments</h3>
+        <p>Beginner investors, retail savers, young professionals, and individuals seeking alternatives to low-interest banking products.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Channels</h3>
+        <p>Mobile applications, fintech advertising campaigns, banking partnerships, digital onboarding, and social media outreach.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Revenue Streams</h3>
+        <p>Transaction commissions, premium financial services, managed investment products, and performance-driven investment activities.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Cost Structure</h3>
+        <p>Software development, infrastructure maintenance, compliance operations, cybersecurity systems, and fintech staffing.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Key Resources</h3>
+        <p>Proprietary fintech platform, operational personnel, engineering expertise, customer assets under management, and analytics systems.</p>
+      </div>
+      <div class="bmc-card">
+        <h3>Customer Relationships</h3>
+        <p>Trust-driven engagement through seamless technology, transparent reporting, educational support, and responsive digital service.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINANCIAL PROJECTION -->
+  <section id="funds">
+    <div class="section-title">
+      <h2>Financial Projection</h2>
+      <p>Linsece is positioned for rapid growth through scalable technology infrastructure and increasing investor adoption. The projected financial trajectory reflects expansion in user acquisition, assets under management, and transaction-based revenue.</p>
+    </div>
+
+    <div class="chart">
+      <img src="ChatGPT Image May 27, 2026, 05_52_48 PM.png" alt="Financial Performance Chart">
+      <p class="image-caption-text">
+        <span>Growth Forecast:</span>
+        Quantitative model showcasing compounding assets under management (AUM) and baseline transactional scaling across the first three fiscal cycles.
+      </p>
+
+      <div style="margin-top:40px; display:flex; justify-content:space-around; flex-wrap:wrap; gap:20px;">
+        <div class="stat">
+          <h3>50K+</h3>
+          <p>Year 1 Users</p>
+        </div>
+        <div class="stat">
+          <h3>$40M</h3>
+          <p>Projected AUM</p>
+        </div>
+        <div class="stat">
+          <h3>300%</h3>
+          <p>Growth Potential</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVENUE MODEL -->
+  <section id="revenue">
+    <div class="section-title">
+      <h2>Revenue Model</h2>
+      <p>Linsece generates revenue through a commission-based transaction model. The platform earns a percentage fee whenever investors buy or sell mutual fund units through the ecosystem.</p>
+    </div>
+
+    <!-- REVENUE IMAGE WITH CAPTION -->
+    <div class="caption-container">
+      <img class="strategy-image" src="ChatGPT Image May 27, 2026, 05_42_07 PM.png" alt="Revenue Model Architecture">
+      <p class="image-caption-text">
+        <span>Monetization Flow:</span>
+This transaction-driven model ensures a strict alignment of interests—Linsece only thrives and grows organically as its investors grow their capital.      </p>
+    </div>
+  </section>
+
+  <!-- UI PROTOTYPE -->
+  <section>
+    <div class="section-title">
+      <h2>Mobile App Prototype</h2>
+      <p>The Linsece mobile application delivers a modern fintech experience through intuitive navigation, advanced investment analytics, and seamless portfolio monitoring optimized for retail investors.</p>
+    </div>
+    <p class="image-caption-text" style="max-width: 100%;">
+      <span>Interface Showcase:</span>
+      Live-rendered Figma mockups of the onboard, discovery matrix, and transaction modules optimized carefully for native deployment.
+    </p>
+  </section>
+
+  <!-- ================= ROADMAP SECTION ================= -->
+
+<section>
+
+    <div class="section-title">
+      <h2>2026 Roadmap</h2>
+      <p>
+        Linsece aims to transition from a high-potential fintech concept into a fully scalable investment ecosystem through 
+        phased product development and strategic market expansion.
+      </p>
+    </div>
+
+    <div class="timeline">
+      
+      <div class="timeline-item left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 1 — Idea</h3>
+          <p>Business model validation, fintech market research, and mutual fund integration strategy development.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 2 — MVP</h3>
+          <p>Launching the initial fintech platform prototype with onboarding and portfolio management capabilities.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 3 — Public Launch</h3>
+          <p>Official investor onboarding, public rollout with live investment functionality, and production release.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-dot"></div>
+        <div class="timeline-content">
+          <h3>Phase 4 — Scaling</h3>
+          <p>Regional growth, new financial products, increased assets under management, and ecosystem partnerships.</p>
+        </div>
+      </div>
+
+    </div>
+
+  </section>
+  <!-- ================= COST STRUCTURE SECTION ================= -->
+
+<section class="fade-up" id="cost-structure">
+
+  <div class="section-title">
+    <span class="roadmap-tag">Financial Architecture</span>
+
+    <h2>5.2 Cost Structure</h2>
+
+    <p>
+      The financial architecture of Linsece is designed around
+      strategic capital allocation, scalable fintech infrastructure,
+      and long-term software innovation.
+    </p>
+  </div>
+
+  <div class="cost-grid">
+
+    <!-- CARD 1 -->
+    <div class="cost-card">
+      <div class="cost-icon">💰</div>
+
+      <h3>Startup Liquidity</h3>
+
+      <p>
+        A specific <strong>$5 million</strong> capital requirement
+        allocated for market entry, operational deployment,
+        licensing, and early-stage expansion.
+      </p>
+    </div>
+
+    <!-- CARD 2 -->
+    <div class="cost-card">
+      <div class="cost-icon">🏢</div>
+
+      <h3>Corporate Capital</h3>
+
+      <p>
+        General capital reserves maintained by the Linsece Company
+        to support long-term scalability, liquidity stability,
+        and financial resilience.
+      </p>
+    </div>
+
+    <!-- CARD 3 -->
+    <div class="cost-card">
+      <div class="cost-icon">💻</div>
+
+      <h3>Software R&D</h3>
+
+      <p>
+        Continuous investment in proprietary application software,
+        cybersecurity systems, AI analytics, and fintech innovation.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+<!-- ================= INVESTMENT ORDER SECTION ================= -->
+
+<section id="order-book">
+  
+  <div class="section-title">
+    <h2>Investment Order Panel</h2>
+    <p>
+      Execute secure investment transactions through the Linsece brokerage interface.
+      Users can place limit sell orders with real-time pricing and portfolio tracking.
+    </p>
+  </div>
+
+  <div class="order-container">
+
+    <!-- LEFT SIDE -->
+    <div class="order-info">
+
+      <div class="stock-badge">
+        📊 Stock Symbol: <span>PRCL</span>
+      </div>
+
+      <h3>Sell Investment Order</h3>
+
+      <div class="price-box">
+        <div class="price-item">
+          <small>Current Price</small>
+          <h2>22.02 EGP</h2>
+        </div>
+
+        <div class="price-range">
+          <div>
+            <small>Low</small>
+            <p>18.08</p>
+          </div>
+
+          <div>
+            <small>High</small>
+            <p>27.12</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="order-details">
+
+        <div class="detail">
+          <span>Portfolio Number</span>
+          <strong>S000105143-EGP</strong>
+        </div>
+
+        <div class="detail">
+          <span>Order Type</span>
+          <strong>Limit Order</strong>
+        </div>
+
+        <div class="detail action-box">
+  <span class="label">Action</span>
+
+  <div class="select-wrapper">
+    <select class="action-select">
+      <option value="buy">🟢 Buy</option>
+      <option value="sell">🔴 Sell</option>
+    </select>
+  </div>
+</div>
+
+        <div class="detail">
+          <span>Broker</span>
+          <strong>Mubasher Capital Holding</strong>
+        </div>
+
+        <div class="detail">
+          <span>T+0 Daily Limit</span>
+          <strong>1,000,000,000</strong>
+        </div>
+
+        <div class="detail">
+          <span>Buying Power</span>
+          <strong>416,755.34 EGP</strong>
+        </div>
+
+      </div>
+
+      <!-- INPUTS -->
+      <div class="order-inputs">
+
+        <div class="input-group">
+          <label>Quantity</label>
+          <input type="number" placeholder="Enter quantity">
+        </div>
+
+        <div class="input-group">
+          <label>Limit Price</label>
+          <input type="number" value="">
+        </div>
+
+      </div>
+
+      <!-- BUTTON -->
+      <button class="sell-btn">
+        Confirm Order
+      </button>
+
+    </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+  <!-- TESTIMONIALS -->
+  <section>
+    <div class="section-title">
+      <h2>Investor Testimonials</h2>
+      <p>Early investor feedback highlights the platform’s simplicity, transparency, and accessibility for beginner users.</p>
+    </div>
+
+    <div class="testimonials">
+      <div class="testimonial">
+        <p>“Linsece transformed investing into a simple and understandable experience. The platform removed the complexity that usually discourages beginner investors from entering the market.”</p>
+        <h4>— Early Investor</h4>
+      </div>
+      <div class="testimonial">
+        <p>“The user experience feels modern, secure, and highly professional. Linsece made portfolio management accessible even without previous market knowledge.”</p>
+        <h4>— Retail Investor</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section id="team">
+    <div class="team-subtitle">Research Team</div>
+    <h2 class="team-title">Meet the Team</h2>
+
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Ann Nabil Saleh</div>
+        <div class="team-role">Research & Strategy</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Jana Ahmed Abobakr</div>
+        <div class="team-role">Business Analysis</div>
+      </div>
+
+      <div class="team-card">
+        <div class="team-image">
+        </div>
+        <div class="team-name">Jana Hossam Eldeen</div>
+        <div class="team-role">Fintech Operations</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <div class="footer-grid">
+      <div>
+        <h3>Linsece Online Brokerage</h3>
+        <p>A modern fintech platform democratizing mutual fund investments through secure technology, professional fund management, and intelligent digital experiences.</p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>Email: contact@linsece.com</p>
+        <p><a href="https://www.linsece.com" target="_blank">www.linsece.com</a></p>
+        <p><a href="https://www.linkedin.com" target="_blank">LinkedIn</a></p>
+      </div>
+      <div>
+        <h3>Legal</h3>
+        <p><a href="#">Terms & Conditions</a></p>
+        <p><a href="#">Privacy Policy</a></p>
+        <p><a href="#">Security & Compliance</a></p>
+      </div>
+    </div>
+    <div class="copyright">
+      <p>© 2026 Linsece Online Brokerage. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries)=>{
+      entries.forEach((entry)=>{
+        if(entry.isIntersecting){
+          entry.target.classList.add("active");
+        }
+      });
+    },{
+      threshold:0.15
+    });
+
+    document.querySelectorAll("section").forEach((section)=>{
+      section.classList.add("fade-up");
+      observer.observe(section);
+    });
+  </script>
+
+</body>
+</html>
+
+
